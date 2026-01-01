@@ -1,0 +1,52 @@
+openapi: 3.0.1
+info:
+  description: Endpoints for generating reports (WebFlux)
+  title: Report Service API
+  version: v1
+servers:
+- url: /
+paths:
+  /api/v1/reports:
+    get:
+      description: Returns aggregated metrics about approved loans.
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportDTO'
+          description: Report successfully generated
+        "401":
+          description: Unauthorized (missing/invalid token)
+        "403":
+          description: Forbidden (requires ADMIN authority)
+        "500":
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      summary: Generate report
+      x-accepts:
+      - application/json
+components:
+  schemas:
+    ReportDTO:
+      example:
+        totalApprovedLoans: 7
+        totalApprovedLoanAmount: 12345.67
+      properties:
+        totalApprovedLoans:
+          example: 7
+          format: int32
+          type: integer
+        totalApprovedLoanAmount:
+          description: BigDecimal serialized as number
+          example: 12345.67
+          format: double
+          type: number
+      type: object
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+
